@@ -1,0 +1,30 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Deploy only to the personal Cloudflare account (see CLAUDE.md), the one the vault is on:
+  // a service binding only reaches a Worker on the same account.
+  "name": "vinyl-vault-mobile",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+
+  // The phone app is static assets, served without running the Worker. /api/* always reaches
+  // the Worker, which checks the Access login and forwards to the vault.
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+
+  "observability": { "enabled": true, "head_sampling_rate": 1 },
+
+  "vars": {
+    // Cloudflare Access, the same team as the dashboard. ACCESS_AUD is the audience tag of the
+    // Access application that protects this Worker; it is empty until Access is switched on
+    // for it, and while it is empty every /api request is refused (the app shows demo data).
+    "ACCESS_TEAM_DOMAIN": "https://nameless-sky-8a5a.cloudflareaccess.com",
+    "ACCESS_AUD": ""
+  },
+
+  // The vault, Worker to Worker. Service bindings skip Access, so this Worker checks the login
+  // itself and sends the vault's API key (secret VAULT_API_KEY).
+  "services": [{ "binding": "VAULT", "service": "vinyl-value-vault" }]
+}
