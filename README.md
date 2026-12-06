@@ -9,9 +9,13 @@ from the phone's motion sensors.
 
 Early. Honest list:
 
-- **Built and tested:** the Worker that signs you in and talks to the vault (6 tests).
-- **Being designed:** the phone views, in Figma first.
-- **Not yet:** the views in code, a deploy, Access switched on for this Worker.
+- **Built and tested:** the Worker that signs you in and talks to the vault, and the app's
+  arithmetic: crate order, wall depth, the tilt filter, the receipt, loading from the vault
+  (32 tests in all).
+- **Built, checked by hand in a desktop browser:** the Crate, Wall and Record views, the
+  transitions between them, and the loading, error and empty states, all against demo records.
+- **Not yet:** a deploy, Access switched on for this Worker, and a try on a real phone. Tilt and
+  shake are written but have not met a real motion sensor.
 
 ## How it works
 
@@ -35,16 +39,22 @@ phone ──► Cloudflare Access (login) ──► this Worker ──service bi
 
 ## The ideas
 
-- **Crate:** records stand in depth. Swipe to flick forward; tilt to look across the crate, with
-  nearer records moving more than further ones. Shake to land on a random record.
+- **Crate:** records stand in depth behind A–Z dividers. Swipe to flick forward, tap a divider to
+  jump. Shake, or tap *Dig one out*, and the crate riffles and pops up a random record with a
+  DUG OUT stamp.
 - **Wall:** a grid of covers where pricier records sit closer to you. Tilt and they shift, with a
-  glare sliding across the sleeves.
-- **Record:** a cover lifts out, tilts with the phone and flips to show grades, value and price
-  history. Drag the vinyl out of the sleeve and it spins.
+  glare sliding across the sleeves. Switching between Crate and Wall deals the sleeves out like a
+  hand of cards.
+- **Record:** a cover lifts out and flips to show grades, value and price history, written like a
+  shop's listing. Take the vinyl out of the sleeve and it spins at 33⅓.
+- **Stocktake:** tap the till stub at the top and it prints a receipt of the collection: value,
+  change, top movers, most played. Pull it down to tear it off.
 
 The tilt comes from `DeviceOrientationEvent`: the angle at which you first hold the phone is the
-baseline, and the view follows how far you move from it, smoothed and clamped. iPhones only allow
-this after a tap and over HTTPS.
+baseline, and the view follows how far you move from it, smoothed and clamped. Tap the level at
+the top right to make the current angle flat again; hold it to turn tilt off. iPhones only allow
+motion after a tap and over HTTPS. Every tilt or shake has a tap that does the same, and with
+Reduce Motion on, everything stays flat.
 
 ## Run it
 
@@ -54,7 +64,8 @@ npm run dev     # the app and the Worker, at localhost:5173
 npm run check   # types, typecheck, tests
 ```
 
-Locally, Access is not in front, so `/api` refuses every request. The page is a placeholder until the views are built.
+Locally, Access is not in front, so `/api` refuses every request and the app shows 24 made-up
+demo records instead, marked "demo" at the top.
 
 ## Stack
 
