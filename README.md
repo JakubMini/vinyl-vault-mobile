@@ -41,9 +41,9 @@ phone ──► Cloudflare Access (login) ──► this Worker ──service bi
 
 ## The ideas
 
-- **Crate:** records stand in depth behind A–Z dividers. Swipe to flick forward, tap a divider to
-  jump. Shake, or tap *Dig one out*, and the crate riffles and pops up a random record with a
-  DUG OUT stamp.
+- **Crate:** records stand in depth behind A–Z dividers. Drag to riffle through them; flick and
+  the crate keeps riffling and slows down like a scroll. Tap a divider to jump. Shake, or tap
+  *Dig one out*, and the crate riffles and pops up a random record with a DUG OUT stamp.
 - **Wall:** a grid of covers where pricier records sit closer to you. Tilt and they shift, with a
   glare sliding across the sleeves. Switching between Crate and Wall deals the sleeves out like a
   hand of cards.

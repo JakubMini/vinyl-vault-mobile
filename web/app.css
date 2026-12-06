@@ -563,9 +563,6 @@ h2 {
 .rec[data-k="0"] .rec-body {
   transform: translate3d(0, calc(var(--drag, 0) * 0.35px + var(--pop, 0) * -150px), calc(max(0, var(--drag, 0) * -1) * 0.25px)) rotateX(calc(6deg + var(--drag, 0) * -0.18deg));
 }
-.crate-stage[data-dragging] .rec[data-k="0"] .rec-body {
-  transition: none;
-}
 .rec.popped .rec-body {
   --pop: 1;
   transition: transform 0.42s var(--spring);
