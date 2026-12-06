@@ -5,6 +5,14 @@ looking things up; this is for enjoying the collection. You flick through record
 and the screen gains depth as you tilt the phone, because the app estimates your viewing angle
 from the phone's motion sensors.
 
+| <img src="docs/screens/crate.png" width="240" alt="The crate: records standing in depth behind A–Z dividers, the front one's artist, title and value below"> | <img src="docs/screens/dug-out.png" width="240" alt="A record popped up out of the crate with a yellow DUG OUT stamp, 6 of 24"> | <img src="docs/screens/wall.png" width="240" alt="The wall: a grid of record covers, one with a price tag"> |
+| :-: | :-: | :-: |
+| **Crate.** Drag to riffle, tap a divider to jump. | **Dig one out.** Shake, or tap, for a random record. | **Wall.** Pricier records sit closer; tilt to look around. |
+| <img src="docs/screens/listing.png" width="240" alt="The back of a sleeve written like a shop's listing: value now and over 30 days, grades, cheapest for sale, plays"> | <img src="docs/screens/vinyl.png" width="240" alt="The vinyl out of its sleeve, spinning at 33⅓ rpm"> | <img src="docs/screens/receipt.png" width="240" alt="A till receipt of the collection: value, change, top movers, most played"> |
+| **Record.** Flip the sleeve for its listing. | **Take it out.** The vinyl spins at 33⅓. | **Stocktake.** Tap the stub for a receipt. |
+
+These are the demo records: the covers, names and prices are made up.
+
 ## Status
 
 Early. Honest list:
