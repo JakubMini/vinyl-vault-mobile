@@ -19,8 +19,9 @@
   "vars": {
     // Cloudflare Access, the same team as the dashboard. ACCESS_AUD is the audience tag of the
     // Access application that protects this Worker (dashboard: the Worker's Access tab, all
-    // traffic, policy "Cloudflare account members"). Were it empty, every /api request would be
-    // refused and the app would show demo data.
+    // traffic, policies "Cloudflare account members" and "Owner by email code", the second for the
+    // phone's email-code login). Were it empty, every /api request would be refused and the app
+    // would show demo data.
     "ACCESS_TEAM_DOMAIN": "https://nameless-sky-8a5a.cloudflareaccess.com",
     "ACCESS_AUD": "062aefd91ce5b1f7bc0e012f4dd2dc1237ee20cdafecdc75f9299706742449ab"
   },

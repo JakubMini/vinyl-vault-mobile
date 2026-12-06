@@ -81,6 +81,10 @@ a thin [Capacitor](https://capacitorjs.com) shell: an Android WebView that opens
 page as in a browser and the app updates with every deploy, without a new APK. It needs a
 connection, and the Worker deployed with Access switched on (below).
 
+On the phone, sign in with the email code: type your email, then the code Access sends you.
+Cloudflare's own sign-in page works with a password, but its Google, Apple and GitHub buttons
+leave the app for Chrome, and Google refuses sign-ins inside apps.
+
 ### Deploy
 
 1. `npx wrangler whoami` must name the personal account (see `CLAUDE.md`).
@@ -90,6 +94,8 @@ connection, and the Worker deployed with Access switched on (below).
    open the new application and copy its Application Audience (AUD) tag.
 4. Put the tag in `ACCESS_AUD` in `wrangler.jsonc` and deploy again. Until then the Worker refuses
    every `/api` request and the app shows the demo records.
+5. For the phone: in Zero Trust → Integrations → Identity providers, add One-time PIN. Then give
+   this application (not the vault's) a second policy that allows your email.
 
 ## Stack
 
