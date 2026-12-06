@@ -14,8 +14,10 @@ Early. Honest list:
   (32 tests in all).
 - **Built, checked by hand in a desktop browser:** the Crate, Wall and Record views, the
   transitions between them, and the loading, error and empty states, all against demo records.
-- **Not yet:** a deploy, Access switched on for this Worker, and a try on a real phone. Tilt and
-  shake are written but have not met a real motion sensor.
+- **Deployed:** at `vinyl-vault-mobile.jakub-m-szypicyn.workers.dev`, behind the same Access login
+  as the vault, reading the real collection. An Android APK opens it (see Run it).
+- **Not yet:** a try on a real phone. Tilt and shake are written but have only met the
+  emulator's simulated sensors.
 
 ## How it works
 
@@ -66,6 +68,34 @@ npm run check   # types, typecheck, tests
 
 Locally, Access is not in front, so `/api` refuses every request and the app shows 24 made-up
 demo records instead, marked "demo" at the top.
+
+### On an Android phone
+
+```bash
+npm run android   # needs JDK 21+ and the Android SDK
+```
+
+This writes a debug APK to `android/app/build/outputs/apk/debug/app-debug.apk`, to sideload. It is
+a thin [Capacitor](https://capacitorjs.com) shell: an Android WebView that opens the deployed Worker
+(`server.url` in `capacitor.config.json`), so the phone signs in through the same Access login
+page as in a browser and the app updates with every deploy, without a new APK. It needs a
+connection, and the Worker deployed with Access switched on (below).
+
+On the phone, sign in with the email code: type your email, then the code Access sends you.
+Cloudflare's own sign-in page works with a password, but its Google, Apple and GitHub buttons
+leave the app for Chrome, and Google refuses sign-ins inside apps.
+
+### Deploy
+
+1. `npx wrangler whoami` must name the personal account (see `CLAUDE.md`).
+2. `npm run deploy`, then `npx wrangler secret put VAULT_API_KEY` with the vault's API key.
+3. In the Cloudflare dashboard: Workers & Pages → vinyl-vault-mobile → Settings → Domains &
+   Routes → enable Cloudflare Access for workers.dev. Then in Zero Trust → Access → Applications,
+   open the new application and copy its Application Audience (AUD) tag.
+4. Put the tag in `ACCESS_AUD` in `wrangler.jsonc` and deploy again. Until then the Worker refuses
+   every `/api` request and the app shows the demo records.
+5. For the phone: in Zero Trust → Integrations → Identity providers, add One-time PIN. Then give
+   this application (not the vault's) a second policy that allows your email.
 
 ## Stack
 
