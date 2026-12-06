@@ -9,9 +9,15 @@ from the phone's motion sensors.
 
 Early. Honest list:
 
-- **Built and tested:** the Worker that signs you in and talks to the vault (6 tests).
-- **Being designed:** the phone views, in Figma first.
-- **Not yet:** the views in code, a deploy, Access switched on for this Worker.
+- **Built and tested:** the Worker that signs you in and talks to the vault, and the app's
+  arithmetic: crate order, wall depth, the tilt filter, the receipt, loading from the vault
+  (32 tests in all).
+- **Built, checked by hand in a desktop browser:** the Crate, Wall and Record views, the
+  transitions between them, and the loading, error and empty states, all against demo records.
+- **Deployed:** at `vinyl-vault-mobile.jakub-m-szypicyn.workers.dev`, behind the same Access login
+  as the vault, reading the real collection. An Android APK opens it (see Run it).
+- **Not yet:** a try on a real phone. Tilt and shake are written but have only met the
+  emulator's simulated sensors.
 
 ## How it works
 
@@ -35,16 +41,22 @@ phone ──► Cloudflare Access (login) ──► this Worker ──service bi
 
 ## The ideas
 
-- **Crate:** records stand in depth. Swipe to flick forward; tilt to look across the crate, with
-  nearer records moving more than further ones. Shake to land on a random record.
+- **Crate:** records stand in depth behind A–Z dividers. Swipe to flick forward, tap a divider to
+  jump. Shake, or tap *Dig one out*, and the crate riffles and pops up a random record with a
+  DUG OUT stamp.
 - **Wall:** a grid of covers where pricier records sit closer to you. Tilt and they shift, with a
-  glare sliding across the sleeves.
-- **Record:** a cover lifts out, tilts with the phone and flips to show grades, value and price
-  history. Drag the vinyl out of the sleeve and it spins.
+  glare sliding across the sleeves. Switching between Crate and Wall deals the sleeves out like a
+  hand of cards.
+- **Record:** a cover lifts out and flips to show grades, value and price history, written like a
+  shop's listing. Take the vinyl out of the sleeve and it spins at 33⅓.
+- **Stocktake:** tap the till stub at the top and it prints a receipt of the collection: value,
+  change, top movers, most played. Pull it down to tear it off.
 
 The tilt comes from `DeviceOrientationEvent`: the angle at which you first hold the phone is the
-baseline, and the view follows how far you move from it, smoothed and clamped. iPhones only allow
-this after a tap and over HTTPS.
+baseline, and the view follows how far you move from it, smoothed and clamped. Tap the level at
+the top right to make the current angle flat again; hold it to turn tilt off. iPhones only allow
+motion after a tap and over HTTPS. Every tilt or shake has a tap that does the same, and with
+Reduce Motion on, everything stays flat.
 
 ## Run it
 
@@ -54,7 +66,36 @@ npm run dev     # the app and the Worker, at localhost:5173
 npm run check   # types, typecheck, tests
 ```
 
-Locally, Access is not in front, so `/api` refuses every request. The page is a placeholder until the views are built.
+Locally, Access is not in front, so `/api` refuses every request and the app shows 24 made-up
+demo records instead, marked "demo" at the top.
+
+### On an Android phone
+
+```bash
+npm run android   # needs JDK 21+ and the Android SDK
+```
+
+This writes a debug APK to `android/app/build/outputs/apk/debug/app-debug.apk`, to sideload. It is
+a thin [Capacitor](https://capacitorjs.com) shell: an Android WebView that opens the deployed Worker
+(`server.url` in `capacitor.config.json`), so the phone signs in through the same Access login
+page as in a browser and the app updates with every deploy, without a new APK. It needs a
+connection, and the Worker deployed with Access switched on (below).
+
+On the phone, sign in with the email code: type your email, then the code Access sends you.
+Cloudflare's own sign-in page works with a password, but its Google, Apple and GitHub buttons
+leave the app for Chrome, and Google refuses sign-ins inside apps.
+
+### Deploy
+
+1. `npx wrangler whoami` must name the personal account (see `CLAUDE.md`).
+2. `npm run deploy`, then `npx wrangler secret put VAULT_API_KEY` with the vault's API key.
+3. In the Cloudflare dashboard: Workers & Pages → vinyl-vault-mobile → Settings → Domains &
+   Routes → enable Cloudflare Access for workers.dev. Then in Zero Trust → Access → Applications,
+   open the new application and copy its Application Audience (AUD) tag.
+4. Put the tag in `ACCESS_AUD` in `wrangler.jsonc` and deploy again. Until then the Worker refuses
+   every `/api` request and the app shows the demo records.
+5. For the phone: in Zero Trust → Integrations → Identity providers, add One-time PIN. Then give
+   this application (not the vault's) a second policy that allows your email.
 
 ## Stack
 

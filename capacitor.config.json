@@ -1,0 +1,18 @@
+{
+  "appId": "io.github.jakubmini.vinylvault",
+  "appName": "Vinyl Vault",
+  "webDir": "dist/client",
+  "backgroundColor": "#0f0e0c",
+  "server": {
+    "url": "https://vinyl-vault-mobile.jakub-m-szypicyn.workers.dev",
+    "allowNavigation": [
+      "nameless-sky-8a5a.cloudflareaccess.com",
+      "dash.cloudflare.com"
+    ]
+  },
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK"
+    }
+  }
+}

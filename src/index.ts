@@ -15,7 +15,8 @@ export default {
 
     const token = request.headers.get("Cf-Access-Jwt-Assertion");
     try {
-      const ok = token !== null && env.ACCESS_AUD !== "" && (await verifyAccessJwt(token, { teamDomain: env.ACCESS_TEAM_DOMAIN, aud: env.ACCESS_AUD }));
+      // !! rather than !== "": wrangler types ACCESS_AUD as its configured value, but an empty one must still refuse.
+      const ok = token !== null && !!env.ACCESS_AUD && (await verifyAccessJwt(token, { teamDomain: env.ACCESS_TEAM_DOMAIN, aud: env.ACCESS_AUD }));
       if (!ok) return Response.json({ error: "Sign in through Cloudflare Access" }, { status: 401 });
     } catch (error) {
       if (!(error instanceof AccessUnavailable)) throw error;
